@@ -1,0 +1,6 @@
+{
+  "name": "tempo",
+  "version": "0.1.0",
+  "description": "View Tempo canvases and read Tempo issues, docs, and comments.",
+  "mcpServers": "./.mcp.json"
+}

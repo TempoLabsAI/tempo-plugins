@@ -1,0 +1,6 @@
+{
+  "name": "tempo",
+  "version": "0.1.0",
+  "author": { "name": "Tempo Labs" },
+  "description": "View Tempo canvases and read Tempo issues, docs, and comments."
+}

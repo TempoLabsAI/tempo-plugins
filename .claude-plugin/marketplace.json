@@ -1,0 +1,12 @@
+{
+  "name": "tempo",
+  "description": "Tempo plugins for coding agents.",
+  "owner": { "name": "Tempo Labs" },
+  "plugins": [
+    {
+      "name": "tempo",
+      "source": "./plugins/tempo",
+      "description": "View Tempo canvases and read Tempo issues, docs, and comments."
+    }
+  ]
+}

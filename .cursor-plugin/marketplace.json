@@ -1,0 +1,10 @@
+{
+  "name": "tempo",
+  "owner": { "name": "Tempo Labs" },
+  "plugins": [
+    {
+      "name": "tempo",
+      "source": "plugins/tempo"
+    }
+  ]
+}

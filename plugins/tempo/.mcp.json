@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tempo": {
+      "command": "npx",
+      "args": ["-y", "@tempo-ai/mcp@latest", "--toolsets", "canvas,issues,docs,comments"]
+    }
+  }
+}
