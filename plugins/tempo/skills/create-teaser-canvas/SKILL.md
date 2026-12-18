@@ -3,6 +3,12 @@ name: create-teaser-canvas
 description: Build a first Tempo canvas that tours the app, one storyboard at a time, while the user watches it grow in a live preview. Use when the user says "create a teaser canvas", "make a first canvas" or "show me Tempo on this project", or after `initialize-tempo` when https://tempo.new/install asks for a teaser canvas.
 ---
 
+For each `tempo` command below, use `node "<skill-dir>/../../scripts/tempo-plugin-cli.cjs"`
+in place of `tempo`, with this installed SKILL.md's absolute directory as
+`<skill-dir>`. Keep the project as the working directory. The launcher checks
+PATH and the script install, then uses npx if no compatible CLI is available.
+If reading this through `tempo guide`, reuse the command that printed it instead.
+
 If `tempo/tempo.config.json` is missing, follow `initialize-tempo` first.
 
 This is the user's first look at Tempo: one canvas,

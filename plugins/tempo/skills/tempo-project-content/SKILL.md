@@ -3,6 +3,16 @@ name: tempo-project-content
 description: Find and read issues, docs, or canvas comment threads in Tempo, get links to issues or docs, or make a requested update to Tempo content.
 ---
 
+For each `tempo` command below, use `node "<skill-dir>/../../scripts/tempo-plugin-cli.cjs"`
+in place of `tempo`, with this installed SKILL.md's absolute directory as
+`<skill-dir>`. Keep the project as the working directory. The launcher checks
+PATH and the script install, then uses npx if no compatible CLI is available.
+If reading this through `tempo guide`, reuse the command that printed it instead.
+
+Use the plugin's MCP tools when available. Without them, use
+`tempo tools --schemas --toolsets issues,docs,comments --json` to check the
+arguments and `tempo call <tool> --input - --json` with a JSON object on stdin.
+
 - Start with `tempo_list_orgs` and pass the relevant `orgId` to cloud tools.
   Use `tempo_list_projects` to match the repo when the organization or project
   is unclear.
@@ -15,6 +25,6 @@ description: Find and read issues, docs, or canvas comment threads in Tempo, get
   or `docs_get_share_link` for links to those items and `canvas_share` for canvas
   links. Return the URL supplied by the tool. Never construct a Tempo share link
   yourself.
-- On the first protected call, Tempo opens a browser for sign-in. If the tool
-  returns `auth_required`, give the user the returned sign-in URL and retry
-  after they finish. Never ask for or paste tokens.
+- If a command or tool requests sign-in, show the user the returned link and
+  code. Ask them to verify the code and approve access themselves, then retry
+  the same request. Never ask for or paste tokens.

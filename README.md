@@ -1,8 +1,9 @@
 # Tempo plugin
 
 View Tempo canvases from a local Git checkout and read Tempo issues, docs, and
-canvas comments in Claude Code, Codex, or Cursor. The plugin runs the published
-`@tempo-ai/mcp` server with `npx`.
+canvas comments in Claude Code, Codex, or Cursor. The plugin starts one local
+`tempo mcp --toolsets canvas,issues,docs,comments` server. Skip any manual
+Tempo MCP setup in that host.
 
 ## Install
 
@@ -29,26 +30,22 @@ settings canvas" or "Screenshot the sign-in storyboard."
 
 ## Requirements and sign-in
 
-Use Node.js 20 or newer with `npx` on your PATH. Screenshots and share previews
-require Playwright Chromium.
+Use Node.js 20 or newer. The plugin and its skills look for `tempo` on PATH
+and then in `~/.tempo/bin` or `%USERPROFILE%\.tempo\bin`. They use the first
+installation that supports `tempo help tools`. If none does, npx downloads
+`@tempo-ai/cli@latest` to its cache. That first run needs network access.
+For offline startup, install the CLI ahead of time.
 
-```sh
-npx playwright install chromium
-```
-
-If the server still reports missing Chromium, run
-`npm view @tempo-ai/mcp@latest dependencies.playwright` and install Chromium with
-that Playwright version using `npx playwright@<version> install chromium`.
-Captures use the repo's canvas host and its dependencies. The headless renderer
-supports component and local HTML storyboards.
+If `tempo help tools` fails on an existing install, run `tempo update` or
+upgrade through the package manager that installed it, then restart the host.
+The launcher warns when it skips an outdated CLI and leaves it installed.
 
 Listing canvases and taking local screenshots work without a Tempo account.
-Sharing canvases and reading cloud content require Tempo sign-in. The first
-protected call opens a browser. If it returns a sign-in link, open it, finish
-signing in, and retry the call. To sign in ahead of time, run
-`npx -y @tempo-ai/mcp@latest login`. The server saves the session in
-`~/.tempo/auth.json`. On machines without a browser, set `TEMPO_AUTH_TOKEN` to a
-Tempo personal access token.
+The first screenshot may download Playwright Chromium. Sharing canvases and
+reading cloud content require sign-in. Follow the returned sign-in link and
+approve the device code in a browser, then retry. To sign in ahead of time,
+run `tempo auth login`. The CLI and plugin share the session in
+`~/.tempo/auth.json`.
 
 ## Skills
 

@@ -3,6 +3,12 @@ name: validate-canvas
 description: Check that a Tempo project and its canvases work, and find the cause when they do not. Use after `tempo init`, after creating or editing a canvas or storyboard, or when the user says a canvas is blank, broken, unstyled, not loading or "won't start", or asks to check or verify a canvas. Covers project setup, the canvas host, canvas files, storyboard screenshots and route storyboards.
 ---
 
+For each `tempo` command below, use `node "<skill-dir>/../../scripts/tempo-plugin-cli.cjs"`
+in place of `tempo`, with this installed SKILL.md's absolute directory as
+`<skill-dir>`. Keep the project as the working directory. The launcher checks
+PATH and the script install, then uses npx if no compatible CLI is available.
+If reading this through `tempo guide`, reuse the command that printed it instead.
+
 Check in this order; a later check means nothing while an earlier one fails.
 No command here needs a sign-in. The MCP tools `canvas_validate` and
 `canvas_screenshot`, when present, do the same checks as steps 3 and 4.

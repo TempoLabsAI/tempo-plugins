@@ -3,6 +3,12 @@ name: view-canvases
 description: Find Tempo canvases and storyboards in a local repo, open a canvas in the browser, capture a storyboard screenshot, or share a Tempo canvas. Use when the user says "open this canvas", "show me the canvas", "preview the canvases" or "share this canvas".
 ---
 
+For each `tempo` command below, use `node "<skill-dir>/../../scripts/tempo-plugin-cli.cjs"`
+in place of `tempo`, with this installed SKILL.md's absolute directory as
+`<skill-dir>`. Keep the project as the working directory. The launcher checks
+PATH and the script install, then uses npx if no compatible CLI is available.
+If reading this through `tempo guide`, reuse the command that printed it instead.
+
 ## Find the canvas
 
 Canvases are `index.canvas.tsx` files under the folder `paths.canvases` in

@@ -3,26 +3,21 @@ name: initialize-tempo
 description: Set up a repo so it can hold Tempo canvases, with `tempo init`. Use when the user says "set up Tempo", "initialize Tempo", "add Tempo to this project" or "install Tempo here", when following https://tempo.new/install in a repo without `tempo/tempo.config.json`, or when a `tempo canvas` command reports "no Tempo project". Does not create canvases.
 ---
 
+For each `tempo` command below, use `node "<skill-dir>/../../scripts/tempo-plugin-cli.cjs"`
+in place of `tempo`, with this installed SKILL.md's absolute directory as
+`<skill-dir>`. Keep the project as the working directory. The launcher checks
+PATH and the script install, then uses npx if no compatible CLI is available.
+If reading this through `tempo guide`, reuse the command that printed it instead.
+
 This skill only initializes. Do not create a canvas or sample content, do not
 set an app dev command, do not sign in, and do not commit or push unless the
 user asked. Route storyboards need an app dev command; that is a separate step
 with its own skill.
 
-## 1. Get the CLI
+## 1. Check the CLI
 
-```sh
-tempo --version
-```
-
-If that fails, install it, then open a new shell. The scripts install to
-`~/.tempo/bin` (`%USERPROFILE%\.tempo\bin` on Windows, which the script adds
-to the user `PATH`); on macOS and Linux add that folder to `PATH` if
-`tempo` is still not found.
-
-```sh
-curl -fsSL https://tempo.new/install.sh | sh      # macOS, Linux
-irm https://tempo.new/install.ps1 | iex           # Windows PowerShell
-```
+Run `tempo help tools`. If it succeeds after skipping an older installation,
+continue. Pass the upgrade advice to the user without changing their install.
 
 ## 2. Read the repo yourself
 
