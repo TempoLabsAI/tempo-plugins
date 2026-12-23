@@ -50,13 +50,19 @@ any local changes before replacing it with the current folder.
 Use Node.js 20 or newer. The plugin and its skills look for `tempo` on PATH
 and then in `~/.tempo/bin` or `%USERPROFILE%\.tempo\bin`. They use the first
 installation that supports `tempo help tools`. If none does, npx downloads
-`@tempo-ai/cli@latest` to its cache. That first run needs network access.
-For offline startup, install the CLI ahead of time.
+the current Tempo CLI. That first run needs your npm registry and
+`releases.tempo.new`, and can outlast the host's startup timeout on a slow
+network. For offline or faster startup, [install the CLI](https://tempo.new/install)
+ahead of time.
 
-If `tempo help tools` fails on an existing install, run `tempo update` or
-upgrade through the package manager that installed it, then restart the host.
-The launcher warns when it skips an outdated CLI and leaves it installed.
+If `tempo help tools` fails on an existing install, [install the current
+CLI](https://tempo.new/install) and restart the host.
+The launcher warns when it skips an outdated CLI and leaves it installed. If
+an installed CLI starts and then fails, the launcher reports that error and
+does not switch to another version. `tempo doctor` shows which copy is in use.
 Local MCP sessions keep their running version until you restart the client.
+If you set up a server by hand with `npx`, change its command to an installed
+`tempo` with the arguments `mcp`.
 For scheduled jobs, put the tested CLI version on PATH before launching
 the plugin so it never needs the npx fallback.
 

@@ -7,6 +7,8 @@ For each `tempo` command below, use `node "<skill-dir>/../../scripts/tempo-plugi
 in place of `tempo`, with this installed SKILL.md's absolute directory as
 `<skill-dir>`. Keep the project as the working directory. The launcher checks
 PATH and the script install, then uses npx if no compatible CLI is available.
+The first npx run downloads the CLI. If that is blocked, report the host in
+the error.
 If reading this through `tempo guide`, reuse the command that printed it instead.
 
 ## Find the canvas
@@ -124,6 +126,11 @@ permission to share the project.
 
 Sharing the same canvas and branch again keeps the URL and replaces its
 preview. Share again after later edits.
+
+If browser downloads are blocked, recent CLIs can reuse installed Chromium
+or Chrome. For a custom location, set `TEMPO_CHROMIUM_EXECUTABLE_PATH` to
+the trusted executable's absolute path. `TEMPO_MCP_NO_AUTO_INSTALL=1`
+prevents browser downloads.
 
 If access, setup or a needed flag is missing, or sharing fails or isn't safe,
 attach the PNG from `tempo canvas screenshot <canvas>` and name the

@@ -7,6 +7,8 @@ For each `tempo` command below, use `node "<skill-dir>/../../scripts/tempo-plugi
 in place of `tempo`, with this installed SKILL.md's absolute directory as
 `<skill-dir>`. Keep the project as the working directory. The launcher checks
 PATH and the script install, then uses npx if no compatible CLI is available.
+The first npx run downloads the CLI. If that is blocked, report the host in
+the error.
 If reading this through `tempo guide`, reuse the command that printed it instead.
 
 If `tempo/tempo.config.json` is missing, follow `initialize-tempo` first.

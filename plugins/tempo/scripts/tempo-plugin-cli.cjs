@@ -16,11 +16,24 @@ function* candidates(name, folders, npmEntry) {
   for (const dir of new Set(folders)) {
     const binary = join(dir, windows ? name + ".exe" : name);
     if (existsSync(binary)) yield [binary];
-    if (windows && existsSync(join(dir, name + ".cmd"))) {
-      const script = join(dir, "node_modules", npmEntry);
-      if (existsSync(script)) yield [process.execPath, script];
-    }
+    const shim = join(dir, name + ".cmd");
+    if (!windows || !existsSync(shim)) continue;
+    const script = join(dir, "node_modules", npmEntry);
+    if (existsSync(script)) yield [process.execPath, script];
   }
+}
+
+// Older versions have an "mcp" command which delegates to another package.
+function probeTools([file, ...args]) {
+  const probe = spawnSync(file, [...args, "help", "tools"], {
+    encoding: "utf8",
+    timeout: 5000,
+    killSignal: "SIGKILL",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  const isCompatible =
+    probe.status === 0 && probe.stdout.includes("tempo tools");
+  return { isCompatible, error: probe.error };
 }
 
 function resolveCli() {
@@ -35,21 +48,18 @@ function resolveCli() {
     const target = realpathSync(path);
     if (checked.has(target)) continue;
     checked.add(target);
-    const [file, ...args] = installed;
-    // Older versions have an "mcp" command which delegates to another package.
-    const probe = spawnSync(file, [...args, "help", "tools"], {
-      encoding: "utf8",
-      timeout: 5000,
-      killSignal: "SIGKILL",
-      stdio: ["ignore", "pipe", "pipe"],
-    });
-    if (probe.status === 0 && probe.stdout.includes("tempo tools"))
-      return installed;
+    const { isCompatible, error } = probeTools(installed);
+    if (isCompatible) return installed;
+    // A slow install may be a deliberate pin. Never swap in another version.
+    if (error?.code === "ETIMEDOUT") {
+      console.error(
+        `Tempo plugin: ${path} timed out checking 'tempo help tools'. Run that command once in a terminal, then try again.`,
+      );
+      process.exit(1);
+    }
     const reason =
-      probe.error?.code === "ETIMEDOUT"
-        ? "timed out checking 'tempo help tools'"
-        : probe.error?.message ||
-          "does not support 'tempo help tools'. For an older Tempo CLI, run 'tempo update' or upgrade with your package manager";
+      error?.message ||
+      "does not support 'tempo help tools'. Reinstall Tempo from https://www.tempo.new/install";
     console.error("Tempo plugin: skipping " + path + " (" + reason + ").");
   }
   const [npx] = candidates("npx", dirs, "npm/bin/npx-cli.js");
