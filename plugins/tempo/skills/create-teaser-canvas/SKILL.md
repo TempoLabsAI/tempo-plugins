@@ -13,8 +13,12 @@ If `tempo/tempo.config.json` is missing, follow `initialize-tempo` first.
 
 This is the user's first look at Tempo: one canvas,
 `tempo/designs/canvases/teaser/index.canvas.tsx`, built one storyboard at a
-time. Do not change the app's code, sign in or set an app dev command, and
-do not commit or push unless the user asked.
+time. Do not change the app's code, start a sign-in or set an app dev command,
+and do not commit or push unless the user asked.
+
+If the user can't open this machine's `localhost`, as on a cloud runner, do
+not open a preview or give its URL. Attach each storyboard's screenshot as it
+passes, then share the canvas under "Finish".
 
 ## How to work
 
@@ -45,8 +49,9 @@ is appearing and why. Write both for every storyboard.
    preview with other browser tools.
 5. Wrong? Fix it and repeat 3 and 4. After two fixes that did not work,
    remove the storyboard, tell the user why in one sentence, and go on.
-6. Tell the user in one sentence what they can see now. After storyboard 1,
-   open the preview first (below) and say it is open and still growing.
+6. Tell the user in one sentence what they can see now. After storyboard 1 on
+   their own computer, open the preview first (below) and say it is open and
+   still growing.
 
 Never write the next storyboard before this one passes. `validate-canvas`
 explains each error. On a Next.js app, Next's own dev badge ("N" or
@@ -117,8 +122,8 @@ export default function Teaser() {
 
 ## Open the preview after the first storyboard
 
-When storyboard 1 passes, run this as an ordinary command, not a background
-task. It opens `canvasUrl` in the browser:
+Skip this on a remote machine. When storyboard 1 passes, run this as an
+ordinary command, not a background task. It opens `canvasUrl` in the browser:
 
 ```sh
 tempo canvas preview start tempo/designs/canvases/teaser --open --json
@@ -134,3 +139,8 @@ canvas file; `canvasUrl` (the preview runs until `tempo canvas preview stop
 <name>`). Then offer one or two next steps in plain words, without naming
 commands or skills: putting real pages of the app on the canvas, which
 needs its dev command; or documenting the whole design system on canvases.
+
+On a remote machine, give a Tempo link in place of `canvasUrl`. Follow
+"Finish on a remote machine" in `view-canvases` (`tempo guide view-canvases`).
+If you can't share, attach a screenshot of the whole canvas and name the
+exact blocker.

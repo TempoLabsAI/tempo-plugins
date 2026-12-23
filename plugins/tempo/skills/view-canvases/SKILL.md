@@ -1,6 +1,6 @@
 ---
 name: view-canvases
-description: Find Tempo canvases and storyboards in a local repo, open a canvas in the browser, capture a storyboard screenshot, or share a Tempo canvas. Use when the user says "open this canvas", "show me the canvas", "preview the canvases" or "share this canvas".
+description: Find Tempo canvases and storyboards in a local repo, open a canvas in the browser, capture a whole canvas or a storyboard, or share a Tempo canvas. Use when the user says "open this canvas", "show me the canvas", "preview the canvases" or "share this canvas".
 ---
 
 For each `tempo` command below, use `node "<skill-dir>/../../scripts/tempo-plugin-cli.cjs"`
@@ -18,6 +18,10 @@ them with their `storyboard_names`. No `tempo/tempo.config.json` means the
 project is not set up: follow `initialize-tempo`.
 
 ## Open a canvas in the browser
+
+This is for the user's own computer. If the user can't open this machine's
+`localhost`, as on a cloud runner, never hand over `canvasUrl`. Follow
+"Finish on a remote machine" below instead.
 
 `tempo canvas preview start <canvas> --open --json` serves a live preview
 of the project's canvases in the background and opens that canvas's page in
@@ -66,20 +70,61 @@ one you started only to check something. Do not use `kill` or `pkill`
 instead: `stop` also ends what the preview started, and touches nothing
 else.
 
-## Screenshot a storyboard
+## Screenshot a canvas or storyboard
 
-`tempo canvas screenshot <canvas> [storyboard-id...] --json` prints a PNG
-path per storyboard; open each one. `validate-canvas` step 4 explains what
-to look for. The MCP tool `canvas_screenshot` does the same: pass the canvas
-folder relative to the canvases root and the exact storyboard ID, or omit
-`storyboard` for the whole canvas.
+`tempo canvas screenshot <canvas>` prints the path to a single PNG of the
+whole canvas. Pass storyboard IDs or `--individual` for separate files.
+Use `--scale 2` for double resolution. With `--json`, open `composite.png`
+for the whole canvas or the PNG paths in `results` for individual boards.
+Older CLIs only return `results`. See `validate-canvas` step 4 for what to
+check. With the MCP tool
+`canvas_screenshot`, pass the canvas folder relative to the canvases root.
+Omit `storyboard` for the whole canvas or pass an exact ID for one board.
 
 ## Share a canvas
 
-Use the MCP tools: `tempo_list_orgs` and `tempo_list_projects` find the
+With the local MCP tools, `tempo_list_orgs` and `tempo_list_projects` find the
 project registered for the Git remote, then call `canvas_share` with those
 IDs and the canvas path and give the user its `share_url`. Keep the default
 member-only access unless the user asks for a public link. Sharing publishes
 a preview and needs a clean checkout on a pushed branch. If the branch is
 unpushed or the checkout is dirty, say what is missing and open the canvas
-locally instead. Commit or push only when the user asks.
+locally instead. On a remote machine, use the CLI steps below instead of
+`canvas_share`. Commit or push only when the user asks.
+
+Without the MCP tools, run `tempo canvas share <canvas>` and return the link
+it prints. It renders on this machine and needs sign-in or an API key, but no
+hosted connector or Tempo GitHub App. See `tempo guide` for runner setup.
+
+If a dependency install fails, report a project package or registry problem,
+not a Tempo sign-in problem. If the packages the canvas needs are already
+prepared and `tempo canvas share --help` lists `--skip-install`, add it to
+that `canvas share` or `canvas screenshot` run. The canvas must still render.
+If sharing fails, there is no link to give. Never construct one or fall back
+to hosted rendering.
+
+## Finish on a remote machine
+
+After creating or editing a canvas where the user can't open `localhost`,
+finish with a Tempo link unless they declined. Use existing Tempo access with
+permission to share the project.
+
+1. Check `tempo auth status --json`. For an API key, `tempo auth --help` must
+   also show `cli.tempo.new`. The checkout needs a named branch and a remote
+   registered to a Tempo project the account belongs to.
+2. If the canvas already has a public link, get explicit consent before
+   updating it with `--public`. Never turn on public access yourself.
+3. Run `tempo canvas share <canvas>`. If it refuses only because of
+   uncommitted or unpushed work and `tempo canvas share --help` lists
+   `--allow-unpushed`, retry with that flag. `canvas_share` has no such
+   option. Do not commit or push just to share.
+4. Give the user the link it prints. After `--allow-unpushed`, say the preview
+   includes unpushed work, so the branch's code may differ or be unavailable
+   to the recipient. Name any route storyboards: the shared preview omits them.
+
+Sharing the same canvas and branch again keeps the URL and replaces its
+preview. Share again after later edits.
+
+If access, setup or a needed flag is missing, or sharing fails or isn't safe,
+attach the PNG from `tempo canvas screenshot <canvas>` and name the
+exact blocker. Do not create a key or start an unattended sign-in.

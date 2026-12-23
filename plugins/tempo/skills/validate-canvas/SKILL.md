@@ -100,11 +100,15 @@ changed and compare it with what it should show.
 tempo canvas screenshot <canvas> [storyboard-id...] --json
 ```
 
-It starts the host, screenshots the current files, stops everything and
-prints `{ canvas, results }`: per storyboard, `png` (a path under the OS
-temp folder, or in `--out <dir>`) with `width` and `height` at the board's
-CSS size, or `error`. Open each PNG. Exit 0 only if every storyboard
-has an image. After an edit, run it again; it never reuses an old image.
+The command starts the host, captures the current files and stops what it
+started. Open each PNG in `results`. Each entry gives the path in `png`
+and the board's CSS size in `width` and `height`, or an `error`.
+The command exits 1 if a board fails. Rerun after edits for fresh images.
+Without IDs, open the path in `composite.png` to check the layout if present.
+Use `--individual` to skip the composite for large canvases. Older CLI
+versions only write individual images. Omit `--individual` and `--scale`
+on those versions. The JSON exit status covers supported
+boards. Check `composite.error` before trying to open the whole image.
 
 Pass: the intended screen, with real content and styles, at the intended size.
 

@@ -104,4 +104,6 @@ the `validate-canvas` skill, steps 1 and 2 (with no canvas yet, that is
 `tempo canvas preview stop host-check`). Then tell the user what init
 created, what the first start added, and that `tempo canvas preview start
 --open` shows their canvases in the browser (`view-canvases` says how to
-start it for them).
+start it for them). If the user can't open this machine's `localhost`, as on a
+cloud runner, leave out the preview. Once a canvas exists, follow
+"Finish on a remote machine" in `view-canvases` to give them a Tempo link.
